@@ -1,4 +1,17 @@
-# Christ Bot v1.6.0 - Prototype
+# Christ Bot v1.6.5 - Prototype
+
+**Public link:** https://muse.ai/s/christ-bot-yxs6eyi9wgxbxc/lCNPMSX2wBUkT9FlI1sE9jDz-RiPAnfP5btD0zH3hYs
+
+**v1.6.5, 2026-12-06:** Mobile fix, no passage, wording, or feature change. The input box is now 120px tall on phones at 17px type and grows as you type up to 240px, with a taller Send button beside it. The locked single-screen layout is gone: the whole page scrolls naturally top to bottom, and every tab, chip, language toggle, and tool button is at least 48px tall with a visible pressed state. Verified live at 390px phone width with zero console errors. Real-phone keyboard and iOS Safari scroll feel are still untested. The public link now serves v1.6.5.
+
+**v1.6.4, 2026-12-06:** Dedicated "Christ in the Quran" section (Quran 3:45 and 4:171, al-Masih), the intent line "Not meant to cause violence, meant to cause understanding" in English and Arabic, and an EN / ES / AR app language toggle. Spanish interface is in; there is still no Spanish Bible corpus, so passages stay in English, labeled.
+
+**v1.6.3, 2026-12-06:** Separate Quran section: complete Arabic text (Tanzil, 114 surahs, 6,236 verses) with both complete English translations, Pickthall 1930 and Yusuf Ali 1934, translator switch and side-by-side option. Basmalah stored as a separate surah heading, exactly as Tanzil keeps it (verse 1 in Surah 1 only, absent in Surah 9). Simpler UI with Bible, Quran, Compare, History, and Sacred Pause tabs, a plain intent panel, a "Suggest a fix" link (email to admin@interstellargaming.co), and improved listen-first flow. The bot stays an aid only: not Christ, not a priest, not a scholar, no claim to divine authority.
+
+**v1.6.2, 2026-12-01:** One evidence-labeled history example, Ur before Abraham, in English and Spanish, with Sources, uncertainty and strongest counterargument, and a follow-up question. /es and /en switch the answer language.
+
+**v1.6.1, 2026-11-03:** Hope answer now leads with Romans 15:13, then Psalm 34:18, both shared canon, Ethiopian text first with separate King James parallels, then Sacred Pause.
+
 
 **v1.6.0, 2026-11-01:** Freeze fix, no passage, wording, or feature change. The freeze was traced to page size, not per-prompt work: the page grew from 5.9 MB in the last build confirmed working on the phone to 10.1 MB once the full KJV landed, all held as text for the whole session with parsed books accumulating on top, and spreading out parsing in v1.5.0 only bought a few more prompts, matching the reported 5 to 8 prompt freeze range. Fix: every book's JSON is now stored gzip-compressed and base64-encoded, decoded on demand into a cache capped at 10 books per edition (evicted books decode again), /search decodes each book transiently as it scans, and off-screen chat messages use content-visibility. The page is now 4,236,934 bytes (4.24 MB), smaller than the 5.9 MB build that worked. All passages, the full KJV parallel, and the query language are unchanged. Verified: all 154 compressed book blocks decode byte-identical to the v1.5.0 originals; a 54-prompt differential harness is identical except the version string; a local Chromium probe at 6x CPU throttle ran 25 consecutive UI sends including a full /search, every reply rendered with Send re-enabled and zero console errors; a staged phone-width probe ran 13 consecutive sends, past the reported freeze range. Confirmed by Anthony on his phone 2026-11-01 ("all is good"). The public link now serves v1.6.0.
 

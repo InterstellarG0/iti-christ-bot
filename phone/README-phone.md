@@ -1,6 +1,8 @@
 # Christ Bot, phone version
 
-Single file: `christbot-phone.html` (about 5.6 MB, 88 books, 40,236 Ethiopian verses, 53 King James parallels).
+Single file: `christbot-phone.html` (about 5.7 MB, v1.6.5). Foundation: Ethiopian Orthodox Bible (88 books, 40,236 verses), full King James parallel (66 books, 31,102 verses), separate Quran section (114 surahs, 6,236 verses, Tanzil Arabic with Pickthall and Yusuf Ali English translations), EN / ES / AR interface toggle. Public link: https://muse.ai/s/christ-bot-yxs6eyi9wgxbxc/lCNPMSX2wBUkT9FlI1sE9jDz-RiPAnfP5btD0zH3hYs
+
+v1.6.5 mobile fix (2026-12-06): larger input box (120px, grows to 240px), natural page scrolling, 48px touch targets. No passage, wording, or feature change.
 
 This is the same Phase 1 engine as the desktop Python version, rewritten in JavaScript so it runs in a phone browser with no server, no Python, no account, and no network call after download. It is deterministic and retrieval-only: a passage is quoted only if it is in the file, otherwise it says it could not retrieve it. It listens first, keeps Scripture separate from interpretation, offers the Sacred Pause with exactly the three choices, and overrides to 988, 741741, and 911 on crisis language. It never claims to be God, Jesus, a prophet, or a supernatural being, and it never diagnoses.
 
