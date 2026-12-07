@@ -1,4 +1,11 @@
-# Christ Bot v1.6.5 - Prototype
+# Christ Bot v1.6.7 - Prototype
+
+**Public link:** https://muse.ai/s/christ-bot-yxs6eyi9wgxbxc/lCNPMSX2wBUkT9FlI1sE9jDz-RiPAnfP5btD0zH3hYs
+
+**v1.6.7, 2026-12-07:** Freeze fix, no passage, wording, or feature change. v1.6.6 only serialized unpacking while the page still carried about 5.4 MB of scripture text inside itself for the whole session. v1.6.7 moves scripture out: the page itself is now about 200 KB, and the 496 book and surah blocks live in 50 chunk files by edition, fetched only when a reply needs them, unpacked one at a time, with caches trimmed after each reply. All passages, labels, and translations are byte-identical. Publishing first failed at 502 files against a 500-file limit, fixed by consolidating the 496 blocks into 50 chunks. Verified live at phone width: 19 consecutive sends, zero console errors. Note: the hosted web build now depends on its chunk asset files, so the single-file phone copy in this repo stays at v1.6.5; the repo notes the hosted version here.
+
+**v1.6.6, 2026-12-07:** Freeze fix attempt, no passage, wording, or feature change. All scripture-block decodes run one at a time through a queue with a 12-second timeout, so a stuck decode falls back to the honest could-not-retrieve reply instead of leaving Send disabled. Verified live at phone width: 18 consecutive sends, zero console errors. The freeze still reproduced on the user's real phone, so v1.6.7 followed.
+
 
 **Public link:** https://muse.ai/s/christ-bot-yxs6eyi9wgxbxc/lCNPMSX2wBUkT9FlI1sE9jDz-RiPAnfP5btD0zH3hYs
 
